@@ -16,6 +16,7 @@
       {id: 'phd', name: 'PhD', sub: 'papers and calls', steps: steps([{t: 'CAA talk, February', done: true}, {t: 'KFCRIS chapter proposal sent', done: true}, 'Send the next paper to a call', 'Rethink the PhD next fall'])},
       {id: 'social', name: 'Social life', sub: '', steps: []},
       {id: 'fitness', name: 'Fitness', sub: '', steps: []},
+      {id: 'work', name: 'Work and income', sub: '', steps: []},
       {id: 'atelier', name: 'RUMMA Atelier', sub: '', steps: steps(['Make my little objects'])}
     ],
     episodes: [],
@@ -31,6 +32,7 @@
     {id: 'phd', label: ['PhD'], col: '#A8671A', soft: '#E0A84A'},
     {id: 'social', label: ['Social', 'life'], col: '#A82F58', soft: '#CC5379'},
     {id: 'fitness', label: ['Fitness'], col: '#E4574E', soft: '#FF8277'},
+    {id: 'work', label: ['Work and', 'income'], col: '#66752A', soft: '#AAB566'},
     {id: 'atelier', label: ['RUMMA', 'Atelier'], col: '#3F7967', soft: '#99BDAE'}
   ];
   var SUNCOL = '#E8871C';
