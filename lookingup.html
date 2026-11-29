@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="lock.js?v=4"></script>
+<title>Badriyah's Tasks — Looking Up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Fraunces:opsz,wght@9..144,400..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="manifest" href="manifest.webmanifest?v=3">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Looking Up">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FBF8F2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.85em%27 font-size=%2790%27 text-anchor=%27middle%27 x=%2750%27 fill=%27%23C69A38%27>%E2%9C%A7</text></svg>">
+<style>
+/* Layout: one grainy sky. Hero with the sun's arc (it climbs as units are done) over a cloud bank,
+   then units, outdoor days and the capstone on flat blue. Grain sits behind the words, never on them.
+   Day theme = cobalt day sky; dark theme = night sky with stars. */
+:root {
+  --sky-top: #1d3aa6;
+  --sky-mid: #2f5bc4;
+  --sky-low: #6f97dc;
+  --field: #2448ad;
+  --ink: #fbf8ee;
+  --ink-soft: rgba(251, 248, 238, 0.86);
+  --ink-faint: rgba(251, 248, 238, 0.5);
+  --line: rgba(251, 248, 238, 0.3);
+  --sun: #f6cc4c;
+  --sun-ink: #1b2c74;
+  --cloud-top: #ffffff;
+  --cloud-low: #b9c9e6;
+  --stars: 0;
+  --grain: 0.4;
+  --display: "Bodoni Moda", "Didot", "Bodoni 72", "Times New Roman", serif;
+  --text: "Fraunces", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sky-top: #040a26; --sky-mid: #0b1b52; --sky-low: #1a3683; --field: #08143f;
+    --ink: #f1eff9; --ink-soft: rgba(241, 239, 249, 0.84); --ink-faint: rgba(241, 239, 249, 0.46);
+    --line: rgba(241, 239, 249, 0.24); --sun: #f2d270; --sun-ink: #08143f;
+    --cloud-top: #22346f; --cloud-low: #0d1a4a; --stars: 1; --grain: 0.28;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --sky-top: #040a26; --sky-mid: #0b1b52; --sky-low: #1a3683; --field: #08143f;
+  --ink: #f1eff9; --ink-soft: rgba(241, 239, 249, 0.84); --ink-faint: rgba(241, 239, 249, 0.46);
+  --line: rgba(241, 239, 249, 0.24); --sun: #f2d270; --sun-ink: #08143f;
+  --cloud-top: #22346f; --cloud-low: #0d1a4a; --stars: 1; --grain: 0.28;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--field);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 17px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }
+
+/* film grain behind the content */
+.grain {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  opacity: var(--grain); mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.hero .grain { position: absolute; z-index: 1; }
+main, footer { position: relative; z-index: 1; }
+
+.label {
+  font-family: var(--text); font-size: 12.5px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft);
+}
+.wrap {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.inner { max-width: 1080px; margin: 0 auto; }
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-low) 100%);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+}
+#stars {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: var(--stars); transition: opacity 1.2s ease; pointer-events: none;
+}
+.hero-inner {
+  position: relative; z-index: 3;
+  min-height: clamp(560px, 86vh, 820px);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding-block: 22px 150px;
+}
+.topbar { display: flex; justify-content: flex-end; gap: 24px; }
+.topbar button, .topbar a {
+  background: none; border: 0; padding: 4px 0; cursor: pointer;
+  text-decoration: none; border-bottom: 1px solid var(--line); color: var(--ink);
+}
+.topbar button:hover, .topbar a:hover { border-color: var(--sun); color: var(--sun); }
+
+.stage { position: relative; display: grid; place-items: center; padding-block: 24px; }
+.arcbox { position: absolute; inset: 0 0 40px 0; pointer-events: none; }
+.arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.arc path { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 7; vector-effect: non-scaling-stroke; }
+.arc .tick { fill: var(--ink-faint); }
+.arc .tick.done { fill: var(--sun); }
+.sun {
+  position: absolute; left: 3%; top: 83.3%; width: 28px; height: 28px; border-radius: 50%;
+  transform: translate(-50%, -50%); background: var(--sun);
+  box-shadow: 0 0 0 14px rgba(246, 204, 76, 0.2), 0 0 40px 10px rgba(246, 204, 76, 0.25);
+  transition: left 1.4s cubic-bezier(.2,.7,.2,1), top 1.4s cubic-bezier(.2,.7,.2,1);
+}
+
+.title { position: relative; text-align: center; color: var(--sun); }
+.title .pre {
+  display: block; font-family: var(--display); font-weight: 400;
+  font-size: clamp(24px, 3.2vw, 38px); letter-spacing: 0.02em;
+}
+.title h1 {
+  margin: 0; font-family: var(--display); font-style: italic; font-weight: 400;
+  font-size: clamp(64px, 12.5vw, 168px); line-height: 0.95; letter-spacing: -0.015em;
+}
+
+.status {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+.status > div { padding: 16px 20px 4px 0; min-width: 0; }
+.status > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.status .v { font-family: var(--text); font-weight: 500; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; margin-top: 8px; }
+.status .v em { color: var(--sun); font-style: normal; }
+.status .d { color: var(--ink); font-size: 16px; margin-top: 6px; }
+
+.clouds { position: absolute; left: 0; right: 0; bottom: -2px; height: 240px; z-index: 2; pointer-events: none; }
+.clouds svg { width: 100%; height: 100%; display: block; }
+.drift { animation: drift 90s ease-in-out infinite alternate; }
+.drift.slow { animation-duration: 140s; }
+@keyframes drift { from { transform: translateX(-2.5%); } to { transform: translateX(2.5%); } }
+@media (prefers-reduced-motion: reduce) {
+  .drift { animation: none; }
+  .sun { transition: none; }
+}
+
+/* ---------- sections ---------- */
+section.band { padding-block: 64px 16px; }
+main > section.band:first-child {
+  padding-block-start: 140px;
+  background: linear-gradient(180deg, var(--cloud-top) 0px, transparent 140px);
+}
+h2 {
+  margin: 0 0 28px; font-family: var(--display); font-weight: 400; font-style: italic;
+  font-size: clamp(40px, 5.5vw, 68px); line-height: 1; color: var(--sun);
+}
+
+/* units: two columns of parts */
+.parts { columns: 2; column-gap: 56px; }
+.part { break-inside: avoid; margin-bottom: 28px; }
+.part .label { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.unit {
+  display: grid; grid-template-columns: 52px minmax(0, 1fr) 34px; gap: 14px; align-items: center;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+}
+.unit .n { font-family: var(--text); font-weight: 600; font-size: 24px; line-height: 1; color: var(--sun); font-variant-numeric: tabular-nums; }
+.unit h3 { margin: 0; font-family: var(--text); font-weight: 500; font-size: 19px; line-height: 1.25; }
+.unit .hrs { margin-top: 3px; font-size: 15px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.unit.is-done h3, .unit.is-done .hrs { color: var(--ink-faint); }
+
+/* sun checkbox */
+.sun-check { appearance: none; -webkit-appearance: none; margin: 0; width: 30px; height: 30px;
+  border-radius: 50%; border: 1.5px solid var(--ink-faint); background: transparent; cursor: pointer;
+  transition: background .3s, border-color .3s, box-shadow .3s; justify-self: end; }
+.sun-check:hover { border-color: var(--sun); }
+.sun-check:checked { background: var(--sun); border-color: var(--sun); box-shadow: 0 0 0 6px rgba(246, 204, 76, 0.18); }
+
+/* outdoor days */
+.timeline { margin: 0 0 28px; overflow-x: auto; }
+.timeline svg { display: block; width: 100%; min-width: 640px; height: 110px; }
+.timeline text { fill: var(--ink-soft); font-family: var(--text); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; }
+.timeline .axis { stroke: var(--line); }
+.timeline .ram { fill: var(--ink); opacity: 0.08; }
+.timeline .span { stroke: var(--ink); stroke-opacity: 0.5; stroke-width: 3; stroke-linecap: round; }
+.timeline .dot { fill: var(--ink); }
+.timeline .dot.past { fill: var(--ink-faint); }
+.timeline .dot.done, .timeline .dot.next { fill: var(--sun); }
+.timeline .ring { fill: none; stroke: var(--sun); stroke-width: 1.5; }
+.timeline .today { stroke: var(--sun); stroke-dasharray: 2 3; }
+.timeline .today-label { fill: var(--sun); }
+
+.days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; }
+.day {
+  display: grid; grid-template-columns: 136px minmax(0, 1fr) 34px; gap: 14px; align-items: center;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+}
+.day .when { font-family: var(--text); font-weight: 600; font-size: 16px; line-height: 1.25; }
+.day .what { margin: 0; font-size: 17px; }
+.day .meta { margin-top: 3px; color: var(--ink-soft); font-size: 15px; font-variant-numeric: tabular-nums; }
+.day.is-next .when { color: var(--sun); }
+.day.is-next .what { font-weight: 600; }
+.day.is-past:not(.is-done) { opacity: 0.6; }
+.day.is-done .what { text-decoration: line-through; text-decoration-color: var(--sun); color: var(--ink-faint); }
+
+/* capstone */
+.capstone {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 40px;
+  padding-block: 32px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.capstone .big { font-family: var(--display); font-style: italic; font-size: clamp(38px, 5.5vw, 68px); line-height: 1; color: var(--sun); }
+.capstone .when { font-family: var(--display); font-size: clamp(24px, 2.8vw, 34px); }
+.capstone .when span { display: block; font-family: var(--text); font-size: 16px; color: var(--ink-soft); margin-top: 6px; }
+
+footer { padding-block: 40px 56px; }
+
+@media (max-width: 820px) {
+  .parts { columns: 1; }
+  .days { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  .status { grid-template-columns: 1fr; }
+  .status > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .status > div { padding: 12px 0 8px; }
+  .hero-inner { padding-bottom: 110px; min-height: 0; }
+  .stage { min-height: 300px; }
+  .clouds { height: 150px; }
+  .day { grid-template-columns: 92px minmax(0, 1fr) 30px; gap: 10px; }
+  .day .when { font-size: 15px; }
+}
+</style>
+<style>
+/* Site tab bar and phone menu only. Everything else on this page is the dashboard's own style above. */
+body{margin:0;}
+.tabbar,.navbar-m{
+  color-scheme:light;font-family:"EB Garamond",Garamond,Georgia,serif;line-height:normal;
+  font-synthesis:style;font-variant-numeric:normal;
+}
+/* Here the whole document scrolls, so the bar sticks to the top: it stays in reach as on the other pages,
+   and the open phone menu lines up under it. */
+html{scroll-padding-top:62px;}
+.tabbar{
+  position:sticky;top:0;z-index:5;display:flex;align-items:flex-start;gap:2px;padding:0 16px;
+  background:#FBF8F2;border-bottom:1px solid #E2D6C6;overflow-x:auto;
+}
+.tabbar::-webkit-scrollbar{width:10px;height:10px;}
+.tabbar::-webkit-scrollbar-thumb{background:#CFBFAA;border-radius:6px;}
+.tabbar::-webkit-scrollbar-track{background:transparent;}
+.tab{
+  display:inline-block;flex:none;padding:7px 14px 8px;font-size:15.5px;font-weight:400;text-decoration:none;
+  color:#75604F;background:transparent;border:1px solid #E2D6C6;border-top:none;border-radius:0 0 7px 7px;
+  transform:translateY(-1px);
+}
+.tab:hover{color:#3A2822;background:#F3ECE0;}
+.tab.active{background:#3A2822;color:#FBF8F2;border-color:#3A2822;transform:translateY(0);}
+.tab:focus-visible,.nav-burger:focus-visible{outline:2px solid #9C1F43;outline-offset:2px;}
+.navbar-m,.nav-scrim,.mini-moon{display:none;}
+@media (max-width:700px){
+  .navbar-m{display:flex;align-items:center;gap:14px;padding:calc(6px + env(safe-area-inset-top)) 14px 6px;background:#FBF8F2;border-bottom:1px solid #E2D6C6;position:sticky;top:0;z-index:60;}
+  .nav-burger{width:46px;height:46px;border-radius:12px;border:1px solid #CFBFAA;background:transparent;color:#3A2822;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;cursor:pointer;}
+  .nav-burger i{display:block;width:20px;height:2px;background:#3A2822;border-radius:2px;transition:transform .2s ease,opacity .2s ease;}
+  .nav-burger.on i:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .nav-burger.on i:nth-child(2){opacity:0;}
+  .nav-burger.on i:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  .nav-title{font-size:20px;font-weight:400;color:#3A2822;}
+  .tabbar{display:none;}
+  .tabbar.open{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:4px 0 10px;position:fixed;left:0;right:0;top:var(--navh,58px);z-index:55;overflow-y:auto;max-height:calc(100vh - var(--navh,58px));max-height:calc(100dvh - var(--navh,58px));background:#FBF8F2;box-shadow:0 14px 30px rgba(58,40,34,.18);border-bottom:1px solid #E2D6C6;}
+  .tabbar.open .tab{display:block;border:0;border-top:1px solid #E2D6C6;border-radius:0;transform:none;font-size:17px;font-weight:500;padding:15px 22px;background:transparent;color:#3A2822;}
+  .tabbar.open .tab:hover{background:#F3ECE0;}
+  .tabbar.open .tab:first-child{border-top:0;}
+  .tabbar.open .tab.active{background:rgba(156,31,67,.09);color:#9C1F43;}
+  /* full-width menu items draw their focus ring inside, or its sides fall off the screen */
+  .tabbar.open .tab:focus-visible{outline:2px solid #9C1F43;outline-offset:-3px;}
+  .nav-scrim.on{display:block;position:fixed;inset:0;z-index:50;background:rgba(58,40,34,.35);}
+}
+@media (prefers-reduced-motion: reduce){.nav-burger i{transition:none;}}
+</style>
+</head>
+<body>
+<div class="tabbar">
+  <a class="tab" href="index.html">Today</a>
+  <a class="tab" href="plan.html">Plan</a>
+  <a class="tab active" href="lookingup.html">Looking Up</a>
+  <a class="tab" href="tasks.html">Tasks</a>
+  <a class="tab" href="calendar.html">Calendar</a>
+  <a class="tab" href="archive.html">Archive</a>
+  <a class="tab" href="activity.html">Activity</a>
+  <a class="tab" href="library.html">Library</a>
+  <a class="tab" href="notes.html">Notes</a>
+  <a class="tab" href="events.html">Events</a>
+  <a class="tab" href="calls.html">Calls</a>
+  <a class="tab" href="jobs.html">Jobs</a>
+  <a class="tab" href="health.html">Health</a>
+  <a class="tab" href="manifest.html">Manifest</a>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="hero">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <div class="inner hero-inner">
+      <div class="topbar">
+        <button type="button" class="label" id="themeBtn">Night sky</button>
+        <a class="label" href="https://claude.ai/artifact/Egnm2QPD4jGiMqDtQ39hRh" target="_blank" rel="noopener">Open the course ↗</a>
+      </div>
+
+      <div class="stage">
+        <div class="arcbox" aria-hidden="true">
+          <svg class="arc" viewBox="0 0 1000 420" preserveAspectRatio="none">
+            <path d="M 30 350 A 470 320 0 0 1 970 350"></path>
+            <g id="ticks"></g>
+          </svg>
+          <div class="sun" id="sun"></div>
+        </div>
+        <div class="title">
+          <span class="pre">Designing for</span>
+          <h1>Looking Up</h1>
+        </div>
+      </div>
+
+      <div class="status" aria-live="polite">
+        <div>
+          <div class="label">Units done</div>
+          <div class="v"><em id="unitsDone">0</em> of 14</div>
+        </div>
+        <div>
+          <div class="label">Next outdoor day</div>
+          <div class="v" id="nextWhen">—</div>
+          <div class="d" id="nextWhat"></div>
+        </div>
+        <div>
+          <div class="label">Capstone</div>
+          <div class="v">24 Oct <em>2027</em></div>
+          <div class="d" id="capNote"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="clouds" aria-hidden="true">
+    <svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color: var(--cloud-top)"></stop>
+          <stop offset="0.75" style="stop-color: var(--cloud-low)"></stop>
+        </linearGradient>
+        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color: var(--cloud-top); stop-opacity: 0"></stop>
+          <stop offset="1" style="stop-color: var(--cloud-top); stop-opacity: 1"></stop>
+        </linearGradient>
+        <filter id="billow" x="-20%" y="-60%" width="140%" height="200%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.009 0.016" numOctaves="5" seed="7" result="t"></feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="t" scale="120" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>
+          <feGaussianBlur in="d" stdDeviation="5"></feGaussianBlur>
+        </filter>
+        <filter id="billow2" x="-20%" y="-60%" width="140%" height="200%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="5" seed="21" result="t"></feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="t" scale="90" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>
+          <feGaussianBlur in="d" stdDeviation="3.5"></feGaussianBlur>
+        </filter>
+      </defs>
+      <g class="drift slow" filter="url(#billow)" fill="url(#cg)" opacity="0.75">
+        <ellipse cx="160" cy="250" rx="260" ry="95"></ellipse>
+        <ellipse cx="620" cy="270" rx="320" ry="80"></ellipse>
+        <ellipse cx="1180" cy="240" rx="330" ry="110"></ellipse>
+      </g>
+      <g class="drift" filter="url(#billow2)" fill="url(#cg)">
+        <ellipse cx="40" cy="300" rx="220" ry="90"></ellipse>
+        <ellipse cx="380" cy="292" rx="210" ry="72"></ellipse>
+        <ellipse cx="860" cy="300" rx="280" ry="84"></ellipse>
+        <ellipse cx="1330" cy="292" rx="240" ry="96"></ellipse>
+        <rect x="-100" y="300" width="1640" height="60"></rect>
+      </g>
+      <rect x="0" y="250" width="1440" height="50" fill="url(#floor)"></rect>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section class="band wrap" aria-labelledby="unitsTitle">
+    <div class="inner">
+      <h2 id="unitsTitle">Units</h2>
+      <div class="parts" id="units"></div>
+    </div>
+  </section>
+
+  <section class="band wrap" aria-labelledby="daysTitle">
+    <div class="inner">
+      <h2 id="daysTitle">Outdoor days</h2>
+      <div class="timeline" id="timeline"></div>
+      <div class="days" id="days"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap"><div class="inner"></div></footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var PARTS = [
+    // [number, title, Read first hours: median of three estimates, Nov 27, 2026, to the nearest half hour]
+    { title: "I · The Body Under the Sky", units: [[1, "The Upward Glance", 3.5], [2, "Weight and Lift", 4.5]] },
+    { title: "II · The Dome of Heaven", units: [[3, "The Ceiling as Cosmos", 4.5], [4, "Suspended from Heaven", 5], [5, "Muqarnas", 4], [6, "The Ceiling Opens", 5]] },
+    { title: "III · Structures of Lightness", units: [[7, "Columns as Forests", 1], [8, "The Poetics of Thinness", 5], [9, "Veilings", 10], [10, "Light from Above", 2.5]] },
+    { title: "IV · The Sky as Material", units: [[11, "Framing the Sky", 5.5], [12, "No Up or Down", 1.5]] },
+    { title: "V · Whose Sky?", units: [[13, "The Politics of Up", 5], [14, "Night, and the Gulf Sky", 6]] }
+  ];
+
+  // Outdoor and time-bound exercises, Kuwait time. s/e are inclusive dates.
+  var DAYS = [
+    { id: "d1",  s: "2026-11-29", e: "2026-12-12", u: 1,  what: "Ceiling diary, a photo straight up each day", time: "Any time" },
+    { id: "d2",  s: "2026-11-29", u: 1,  what: "Roof at dusk, 15 min", time: "16:50–17:15" },
+    { id: "d3",  s: "2026-12-01", u: 1,  what: "Highest public ceiling, 15 min", time: "16:30–17:45" },
+    { id: "d4",  s: "2026-12-05", u: 1,  what: "Courtyard, lying back, 15 min", time: "09:00–15:00" },
+    { id: "d5",  s: "2026-12-06", e: "2026-12-10", u: 14, what: "Ask two elders about summer roof nights", time: "One evening" },
+    { id: "d6",  s: "2026-12-06", e: "2026-12-10", u: 10, what: "Build the sun cube", time: "Evenings, again Dec 20–23" },
+    { id: "d7",  s: "2026-12-13", e: "2026-12-19", u: 2,  what: "Five supports, 5 min each", time: "After sunset or early morning" },
+    { id: "d8",  s: "2026-12-26", u: 4,  what: "Atrium lit from high windows", time: "11:45 and 15:45" },
+    { id: "d9",  s: "2027-01-01", u: 10, what: "Sun cube winter test", time: "11:50 and 15:30 · backup Jan 9" },
+    { id: "d10", s: "2027-01-02", u: 5,  what: "Two muqarnas ceilings", time: "Morning and late afternoon" },
+    { id: "d11", s: "2027-01-07", u: "12, 14", what: "Desert night at new moon, with others", time: "18:15–22:00 · backup Jan 8" },
+    { id: "d12", s: "2027-01-19", u: 7,  what: "Columned souq or garage, 45 min", time: "16:15–17:00" },
+    { id: "d13", s: "2027-01-21", e: "2027-01-22", u: 6,  what: "A sky ceiling, twice", time: "Thu 07:00, Fri 19:00" },
+    { id: "d14", s: "2027-01-30", u: 10, what: "Sun-patch record", time: "13:00 to sunset · backup Mar 13" },
+    { id: "d15", s: "2027-02-18", u: 9,  what: "Ramadan tent after iftar", time: "About 20:00 · backup Feb 25" },
+    { id: "d16", s: "2027-03-19", u: 9,  what: "Shade sail and concrete canopy", time: "07:00, 12:00, 16:00" },
+    { id: "d17", s: "2027-03-21", u: 8,  what: "Thinnest canopy, 1 hour", time: "18:00–19:00" },
+    { id: "d18", s: "2027-03-23", u: 11, what: "Dusk at your window", time: "17:40–18:40" },
+    { id: "d19", s: "2027-03-28", u: 3,  what: "Grand Mosque in late light", time: "17:00–17:40" },
+    { id: "d20", s: "2027-03-30", u: 13, what: "Tallest tower, then widest dome", time: "17:20–18:10" },
+    { id: "d21", s: "2027-06-19", u: 10, what: "Summer sun cube test (optional)", time: "11:50 and 16:30" }
+  ];
+
+  var RAMADAN = ["2027-02-08", "2027-03-09"];
+  var CAPSTONE = "2027-10-24";
+  var KEY = "looking-up-dashboard-v1";
+
+  var state = { units: {}, days: {}, theme: null };
+  try { var raw = localStorage.getItem(KEY); if (raw) { var p = JSON.parse(raw); state.units = p.units || {}; state.days = p.days || {}; state.theme = p.theme || null; } } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function parse(d) { var a = d.split("-"); return new Date(+a[0], +a[1] - 1, +a[2]); }
+  var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  function diff(a, b) { return Math.round((b - a) / 86400000); }
+  var WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  var MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function fmt(d) { return WD[d.getDay()] + " " + d.getDate() + " " + MO[d.getMonth()]; }
+  function fmtRange(dd) {
+    var s = parse(dd.s);
+    if (!dd.e) return fmt(s);
+    var e = parse(dd.e);
+    if (s.getMonth() === e.getMonth()) return s.getDate() + "–" + e.getDate() + " " + MO[s.getMonth()];
+    return s.getDate() + " " + MO[s.getMonth()] + " – " + e.getDate() + " " + MO[e.getMonth()];
+  }
+  function endOf(dd) { return parse(dd.e || dd.s); }
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+
+  // units
+  var unitsEl = document.getElementById("units");
+  PARTS.forEach(function (part) {
+    var wrap = document.createElement("div");
+    wrap.className = "part";
+    wrap.innerHTML = '<div class="label">' + esc(part.title) + '</div>';
+    part.units.forEach(function (u) {
+      var row = document.createElement("div");
+      row.className = "unit";
+      row.innerHTML =
+        '<div class="n" aria-hidden="true">' + u[0] + '</div>' +
+        '<div><h3>' + esc(u[1]) + '</h3><div class="hrs">Reading about ' + u[2] + ' h</div></div>' +
+        '<input type="checkbox" class="sun-check" id="unit-' + u[0] + '" aria-label="Unit ' + u[0] + ' done">';
+      var box = row.querySelector("input");
+      box.checked = !!state.units[u[0]];
+      row.classList.toggle("is-done", box.checked);
+      box.addEventListener("change", function () {
+        if (box.checked) state.units[u[0]] = true; else delete state.units[u[0]];
+        row.classList.toggle("is-done", box.checked);
+        save(); updateSummary();
+      });
+      wrap.appendChild(row);
+    });
+    unitsEl.appendChild(wrap);
+  });
+
+  // outdoor days
+  var daysEl = document.getElementById("days");
+  function nextDay() {
+    for (var i = 0; i < DAYS.length; i++) {
+      var d = DAYS[i];
+      if (!state.days[d.id] && endOf(d) >= today) return d;
+    }
+    return null;
+  }
+  function renderDays() {
+    daysEl.innerHTML = "";
+    var nx = nextDay();
+    DAYS.forEach(function (d) {
+      var done = !!state.days[d.id];
+      var row = document.createElement("div");
+      row.className = "day" + (endOf(d) < today ? " is-past" : "") + (done ? " is-done" : "") + (nx && nx.id === d.id ? " is-next" : "");
+      row.innerHTML =
+        '<div class="when">' + fmtRange(d) + '</div>' +
+        '<div><p class="what">' + esc(d.what) + '</p><div class="meta">' + esc(d.time) + ' · Unit ' + d.u + '</div></div>' +
+        '<input type="checkbox" class="sun-check" id="day-' + d.id + '" aria-label="Done: ' + esc(d.what) + '">';
+      var box = row.querySelector("input");
+      box.checked = done;
+      box.addEventListener("change", function () {
+        if (box.checked) state.days[d.id] = true; else delete state.days[d.id];
+        save(); renderDays(); renderTimeline(); updateSummary();
+      });
+      daysEl.appendChild(row);
+    });
+  }
+
+  var T0 = parse("2026-11-22"), T1 = parse("2027-04-17");
+  function renderTimeline() {
+    var W = 1000, H = 110, L = 14, R = 986, Y = 60;
+    function x(d) { return L + (R - L) * (d - T0) / (T1 - T0); }
+    var nx = nextDay();
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Outdoor days, December to April">';
+    var r0 = x(parse(RAMADAN[0])), r1 = x(parse(RAMADAN[1]));
+    s += '<rect class="ram" x="' + r0 + '" y="28" width="' + (r1 - r0) + '" height="64"></rect>';
+    s += '<text x="' + (r0 + 6) + '" y="42">RAMADAN</text>';
+    s += '<line class="axis" x1="' + L + '" x2="' + R + '" y1="' + Y + '" y2="' + Y + '"></line>';
+    for (var m = 0; m < 5; m++) {
+      var md = new Date(2026, 11 + m, 1), mx = x(md);
+      s += '<line class="axis" x1="' + mx + '" x2="' + mx + '" y1="' + (Y - 6) + '" y2="' + (Y + 6) + '"></line>';
+      s += '<text x="' + (mx + 4) + '" y="' + (H - 6) + '">' + MO[md.getMonth()].toUpperCase() + '</text>';
+    }
+    DAYS.forEach(function (d) {
+      var sd = parse(d.s);
+      if (sd > T1) return;
+      var cls = "dot" + (state.days[d.id] ? " done" : endOf(d) < today ? " past" : "") + (nx && nx.id === d.id ? " next" : "");
+      if (d.e) s += '<line class="span" x1="' + x(sd) + '" x2="' + x(endOf(d)) + '" y1="' + Y + '" y2="' + Y + '"></line>';
+      s += '<circle class="' + cls + '" cx="' + x(sd) + '" cy="' + Y + '" r="5"><title>' + fmtRange(d) + ': ' + esc(d.what) + '</title></circle>';
+      if (nx && nx.id === d.id) s += '<circle class="ring" cx="' + x(sd) + '" cy="' + Y + '" r="11"></circle>';
+    });
+    if (today >= T0 && today <= T1) {
+      var tx = x(today);
+      s += '<line class="today" x1="' + tx + '" x2="' + tx + '" y1="8" y2="' + (Y + 14) + '"></line>';
+      s += '<text class="today-label" x="' + (tx + 5) + '" y="18">TODAY</text>';
+    }
+    document.getElementById("timeline").innerHTML = s + '</svg>';
+  }
+
+  // sun arc: 14 units + capstone
+  var TICKS = 15, cx = 500, cy = 350, rx = 470, ry = 320;
+  function pt(f) { var a = Math.PI * (1 - f); return [cx + rx * Math.cos(a), cy - ry * Math.sin(a)]; }
+  function updateSummary() {
+    var n = 0; for (var k in state.units) if (state.units[k]) n++;
+    document.getElementById("unitsDone").textContent = n;
+    var g = "";
+    for (var i = 0; i < TICKS; i++) {
+      var p = pt(i / (TICKS - 1));
+      g += '<circle class="tick' + (i < n ? " done" : "") + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.6"></circle>';
+    }
+    document.getElementById("ticks").innerHTML = g;
+    var sp = pt(n / (TICKS - 1)), sun = document.getElementById("sun");
+    sun.style.left = (sp[0] / 10).toFixed(2) + "%";
+    sun.style.top = (sp[1] / 4.2).toFixed(2) + "%";
+
+    var nx = nextDay(), nw = document.getElementById("nextWhen"), nt = document.getElementById("nextWhat");
+    if (nx) {
+      var dd = diff(today, parse(nx.s));
+      nw.innerHTML = fmtRange(nx) + (dd === 0 ? " <em>today</em>" : dd === 1 ? " <em>tomorrow</em>" : "");
+      nt.textContent = nx.what;
+    } else {
+      nw.textContent = "All done"; nt.textContent = "";
+    }
+    var cd = diff(today, parse(CAPSTONE));
+    var capText = cd > 1 ? "In " + cd + " days" : cd === 1 ? "Tomorrow" : cd === 0 ? "Today" : "Under way";
+    document.getElementById("capNote").textContent = capText;
+  }
+
+  // stars for the night sky
+  var canvas = document.getElementById("stars");
+  function drawStars() {
+    var r = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.round(r.width * dpr));
+    canvas.height = Math.max(1, Math.round(r.height * dpr));
+    var c = canvas.getContext("2d"); c.scale(dpr, dpr);
+    var seed = 7;
+    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    var count = Math.round(r.width * r.height / 2600);
+    for (var i = 0; i < count; i++) {
+      var x = rnd() * r.width, y = Math.pow(rnd(), 1.5) * r.height * 0.85;
+      var rad = rnd() > 0.965 ? 1.4 + rnd() * 0.8 : 0.4 + rnd() * 0.7;
+      c.globalAlpha = 0.35 + rnd() * 0.65;
+      c.fillStyle = rnd() > 0.85 ? "#ffe9b0" : "#ffffff";
+      c.beginPath(); c.arc(x, y, rad, 0, Math.PI * 2); c.fill();
+    }
+  }
+
+  // day / night
+  var root = document.documentElement, btn = document.getElementById("themeBtn");
+  function isNight() {
+    var t = root.getAttribute("data-theme");
+    if (t) return t === "dark";
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function syncBtn() { btn.textContent = isNight() ? "Day sky" : "Night sky"; }
+  if (state.theme) root.setAttribute("data-theme", state.theme);
+  btn.addEventListener("click", function () {
+    var t = isNight() ? "light" : "dark";
+    root.setAttribute("data-theme", t); state.theme = t; save(); syncBtn();
+  });
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", syncBtn);
+  }
+  new MutationObserver(syncBtn).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+
+  renderDays(); renderTimeline(); updateSummary(); syncBtn(); drawStars();
+  var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(drawStars, 150); });
+})();
+</script>
+<script>(function(){var a=document.querySelector('.tab.active');if(a&&a.parentNode){a.parentNode.scrollLeft=Math.max(0,a.offsetLeft-16);}})();</script>
+<script src="nav.js?v=5"></script>
+</body>
+</html>

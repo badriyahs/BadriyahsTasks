@@ -7,7 +7,7 @@
   var SEED = {
     updated: 0,
     parts: [
-      {id: 'core', name: 'Research', sub: 'the sun', steps: steps(['Course: Designing for Looking Up', 'Course: the Arabian stars'])},
+      {id: 'core', name: 'Research', sub: 'the sun', steps: steps(['Finish Designing for Weightlessness, then add it here', 'Course: the Arabian stars'])},
       {id: 'design', name: 'Design practice', sub: 'RUMMA Studio', steps: steps(['Dark sky lighting certification', 'Apply to competitions', 'Build a portfolio', 'Reach out to resorts'])},
       {id: 'art', name: 'Art practice', sub: '', steps: steps([{t: 'As the Sun Rests', done: true}, {t: 'Names of the Sun', done: true}, 'Keep making artworks', 'The next exhibition', 'Apply to grants'])},
       {id: 'book', name: 'A book', sub: '', steps: steps(['Write the book'])},
@@ -54,7 +54,7 @@
   function keepDraft(k){ var d = readDrafts(); if(drafts[k]) d[k] = drafts[k]; else delete d[k]; try { localStorage.setItem(DKEY, JSON.stringify(d)); } catch(e){} }
 
   var chartEl, listEl, state = readLocal() || copy(SEED), doc = null, cloud = false, behind = false, saved = true, timer = null,
-      adding = null, tracking = false, scripting = false, drafts = readDrafts(), cleared = {};
+      openId = null, adding = null, tracking = false, scripting = false, drafts = readDrafts(), cleared = {};
 
   // every change is stamped per field; two copies are joined item by item, so nothing one side has is dropped
   function live(list){ return (list || []).filter(function(x){ return !x.gone; }); }
@@ -99,7 +99,7 @@
   function doneCount(p){ return live(p.steps).filter(function(s){ return s.done; }).length; }
 
   // ---- the painting ----
-  var CX = 195, CY = 270, R = 125, HY = CY + 56, SUN = 56, GLAZE = 80, PAPER = '#F7F2EA';
+  var CX = 195, CY = 270, R = 125, HY = CY + 56, SUN = 56, GLAZE = 80, PAPER = '#FBF8F2';
   function at(r, a){ var t = a * Math.PI / 180; return [(CX + r * Math.cos(t)).toFixed(2), (HY + r * Math.sin(t)).toFixed(2)]; }
   function edge(a){ var dy = HY - CY, b = dy * Math.sin(a * Math.PI / 180); return -b + Math.sqrt(b * b - (dy * dy - R * R)); }   // sun to rim
   function sector(r0, r1, a0, a1){
@@ -227,9 +227,10 @@
     if(id === 'travel' && scripting) h += episodes();
     return h + '</section>';
   }
+  // only the dream she opens is written out, under the sun
   function list(){
-    var order = ['core'].concat(RAYS.map(function(r){ return r.id; }));
-    return '<div class="dl-head"><h2>My dreams</h2><span>darker rings are done</span></div>' + order.map(function(id){ return block(part(id)); }).join('') + '<p class="dl-saved"></p>';
+    var p = openId && part(openId); if(!p) return '';
+    return '<div class="dl-sheet"><button type="button" class="dl-x dl-close" data-close="1" aria-label="Close">✕</button>' + block(p) + '<p class="dl-saved"></p></div>';
   }
 
   function note(){
@@ -241,9 +242,40 @@
   function focus(sel){ var el = listEl.querySelector(sel); if(el) try { el.focus({preventScroll: true}); } catch(e){} }
   function leave(){ var a = document.activeElement; if(a && listEl.contains(a) && a.isContentEditable) a.blur(); }   // saves a step being edited
   function go(id){
-    var s = listEl.querySelector('[data-part="' + id + '"]'); if(!s) return;
+    leave(); openId = openId === id ? null : id; adding = null; hidePeek(); draw();
+    if(!openId) return;
+    var sec = listEl.querySelector('[data-part="' + id + '"]'); if(!sec) return;
     focus('[data-part="' + id + '"] h3');
-    s.scrollIntoView({block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    sec.scrollIntoView({block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  }
+  function shut(){
+    var was = openId; leave(); openId = null; adding = null; draw();
+    var g = chartEl.querySelector('[data-go="' + was + '"]'); if(g) try { g.focus({preventScroll: true}); } catch(e){}
+  }
+  // with a mouse, resting on a ray shows its steps; a click opens it
+  var peek = null;
+  function hidePeek(){ if(peek) peek.hidden = true; }
+  function showPeek(id, e){
+    var p = part(id); if(!p || openId === id) return hidePeek();
+    if(!peek){ peek = document.createElement('div'); peek.className = 'dl-peek'; peek.setAttribute('aria-hidden', 'true'); document.body.appendChild(peek); }
+    var rows = live(p.steps);
+    peek.innerHTML = '<b>' + esc(p.name) + '</b>' + (rows.length ? '<ul style="--c:' + colour(id) + '">' + rows.map(function(x){ return '<li class="' + (x.done ? 'done' : '') + '">' + esc(x.t) + '</li>'; }).join('') + '</ul>' : '<p>No steps yet</p>');
+    peek.hidden = false;
+    var w = peek.offsetWidth, h = peek.offsetHeight;
+    peek.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, e.clientX + 16)) + 'px';
+    peek.style.top = Math.max(8, Math.min(window.innerHeight - h - 8, e.clientY + 16)) + 'px';
+  }
+  function styles(){
+    if(document.getElementById('dl-style')) return;
+    var st = document.createElement('style'); st.id = 'dl-style';
+    st.textContent = '#dreamlist{margin-top:6px}#dreamlist:empty{display:none}' +
+      '.dl-sheet{position:relative;background:#FEFCF8;border:1px solid #E2D6C6;border-radius:18px;padding:0 16px 8px;color:#3A2822}' +
+      '.dl-sheet .dl-part{border:0;padding-top:12px}.dl-sheet .dl-part header{padding-right:40px}' +
+      '.dl-close{position:absolute;top:8px;right:8px;z-index:1}' +
+      '.dl-peek{position:fixed;z-index:80;max-width:280px;pointer-events:none;background:#FEFCF8;color:#3A2822;border:1px solid #CFBFAA;border-radius:14px;padding:12px 14px;box-shadow:0 8px 28px rgba(58,40,34,.16);font:400 16px/1.35 "EB Garamond",Garamond,Georgia,serif}' +
+      '.dl-peek[hidden]{display:none}.dl-peek b{font-weight:500;font-size:18px}.dl-peek p{margin:6px 0 0;color:#75604F}.dl-peek ul{list-style:none;margin:6px 0 0;padding:0}' +
+      '.dl-peek li{position:relative;padding-left:18px;margin:3px 0}.dl-peek li::before{content:"";position:absolute;left:0;top:.42em;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--c);box-sizing:border-box}.dl-peek li.done::before{background:var(--c)}';
+    document.head.appendChild(st);
   }
 
   function keepWords(){
@@ -260,12 +292,18 @@
       e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain').replace(/\s+/g, ' '));
     });
     chartEl.addEventListener('click', function(e){ var g = e.target.closest && e.target.closest('[data-go]'); if(g) go(g.getAttribute('data-go')); });
+    if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+      chartEl.addEventListener('mousemove', function(e){ var g = e.target.closest && e.target.closest('[data-go]'); if(g) showPeek(g.getAttribute('data-go'), e); else hidePeek(); });
+      chartEl.addEventListener('mouseleave', hidePeek);
+      document.addEventListener('scroll', hidePeek, true);
+    }
     chartEl.addEventListener('keydown', function(e){
       var g = e.target.closest && e.target.closest('[data-go]');
       if(g && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); go(g.getAttribute('data-go')); }
     });
     listEl.addEventListener('click', function(e){
-      var t = e.target.closest ? e.target.closest('[data-tick],[data-add],[data-show],[data-newep],[data-delep],[data-log],[data-unlog],[data-back]') : null; if(!t) return;
+      var t = e.target.closest ? e.target.closest('[data-tick],[data-add],[data-show],[data-newep],[data-delep],[data-log],[data-unlog],[data-back],[data-close]') : null; if(!t) return;
+      if(t.hasAttribute('data-close')) return shut();
       var section = t.closest('[data-part]'), id = section && section.getAttribute('data-part'), p = id && part(id); if(!p) return;
       var here = '[data-part="' + id + '"] ';
       if(t.hasAttribute('data-tick')){
@@ -297,6 +335,7 @@
       var c = e.target.classList; if(!c) return;
       if(c.contains('dl-text') && e.key === 'Enter'){ e.preventDefault(); e.target.blur(); }
       if(c.contains('dl-what') && e.key === 'Enter') e.preventDefault();
+      if(e.key === 'Escape' && !adding && openId) return shut();
       if(e.key === 'Escape' && adding){ var was = adding; leave(); adding = null; draw(); focus('[data-part="' + was + '"] [data-add]'); }   // leave() first: a step being edited keeps its new words
     });
     listEl.addEventListener('submit', function(e){
@@ -368,6 +407,6 @@
     }, function(){ cloud = false; note(); });
   }
 
-  function mount(top, below){ if(!top || !below) return; chartEl = top; listEl = below; draw(); bind(); connect(); }
+  function mount(top, below){ if(!top || !below) return; chartEl = top; listEl = below; styles(); top.parentNode.insertBefore(below, top.nextSibling); draw(); bind(); connect(); }
   window.DreamSun = {mount: mount};
 })();

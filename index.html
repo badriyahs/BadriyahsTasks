@@ -3,23 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="lock.js?v=2"></script>
+<script src="lock.js?v=4"></script>
 <title>Badriyah's Tasks — Today</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500;600&family=Amiri:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
-<link rel="stylesheet" href="styles.css?v=86">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="styles.css?v=89">
+<link rel="manifest" href="manifest.webmanifest?v=3">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tasks">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="theme-color" content="#F7F2EA">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.85em%27 font-size=%2290%27 text-anchor=%27middle%27 x=%2750%27>%E2%9C%A7</text></svg>">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FBF8F2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.85em%27 font-size=%2790%27 text-anchor=%27middle%27 x=%2750%27 fill=%27%23C69A38%27>%E2%9C%A7</text></svg>">
 </head>
 <body class="calm-page">
 <div class="tabbar">
   <a class="tab active" href="index.html">Today</a>
   <a class="tab" href="plan.html">Plan</a>
+  <a class="tab" href="lookingup.html">Looking Up</a>
   <a class="tab" href="tasks.html">Tasks</a>
   <a class="tab" href="calendar.html">Calendar</a>
   <a class="tab" href="archive.html">Archive</a>
@@ -117,7 +118,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="app.js?v=26"></script>
-<script src="dreams.js?v=5"></script>
+<script src="dreams.js?v=7"></script>
 <script>
 (function(){
   "use strict";
@@ -227,7 +228,7 @@
     var total = dueToday, left = total - doneToday, pct = total ? doneToday / total : 0, C = 163.4;
     var line = !total ? 'Nothing due today. A calm day.' : left === 0 ? 'Clean sheet today. Well done.' : doneToday + ' of ' + total + ' done today. ' + left + ' to go, then you’re free.';
     el.innerHTML = '<div class="ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--line)" stroke-width="7"/>' +
-      '<circle cx="32" cy="32" r="26" fill="none" stroke="var(--good,#2E7D4F)" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + (C * (1 - pct)).toFixed(1) + '"/></svg>' +
+      '<circle cx="32" cy="32" r="26" fill="none" stroke="var(--good,#2F6F5C)" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + (C * (1 - pct)).toFixed(1) + '"/></svg>' +
       '<b>' + (total ? doneToday + '/' + total : '✓') + '</b></div>' +
       '<div class="sum-text"><div class="sum-line">' + L.escapeHTML(line) + '</div></div>';
   }
@@ -1182,7 +1183,7 @@
     var bars = any ? '<div class="td-bars" role="img" aria-label="' + L.escapeHTML(barsLabel) + '">' + days.map(function(d){
       return '<span class="td-barcol" aria-hidden="true" title="' + L.escapeHTML(prettyDate(d.iso) + ': ' + (d.f.min ? span(d.f.min) : 'none')) + '"><i style="height:' + Math.max(d.f.min ? 4 : 1, Math.round(d.f.min / mx * 26)) + 'px"></i><b>' + DI[d.wd] + '</b></span>';
     }).join('') + '</div>' : '';
-    return '<div class="td-focus"><div class="' + cls + '"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="tdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9B8FF"/><stop offset="1" stop-color="#FFB6D2"/></linearGradient></defs>' +
+    return '<div class="td-focus"><div class="' + cls + '"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="tdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9C25A"/><stop offset="1" stop-color="#BC8F31"/></linearGradient></defs>' +
       '<circle class="td-ring-track" cx="60" cy="60" r="52"/><circle class="td-arc" cx="60" cy="60" r="52" transform="rotate(-90 60 60)" stroke-dasharray="' + RING_C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg>' +
       '<button type="button" class="td-ring-btn" data-act="' + act + '"' + (act === 'fstart' ? ' aria-label="Focus 25 minutes, start"' : timer && timer.over ? ' aria-label="Done"' : timer && timer.key === 'break' ? ' aria-label="Skip the break"' : '') + '>' + centre + '</button></div>' + tot + bars + '</div>';
   }
@@ -1250,7 +1251,7 @@
       var outer = waxing ? 1 : 0, term = waxing ? (k > 0 ? 0 : 1) : (k > 0 ? 1 : 0);
       lit = '<path d="M ' + cx + ' ' + (cy - r) + ' A ' + r + ' ' + r + ' 0 0 ' + outer + ' ' + cx + ' ' + (cy + r) + ' A ' + rx.toFixed(1) + ' ' + r + ' 0 0 ' + term + ' ' + cx + ' ' + (cy - r) + ' Z" fill="url(#cmmoon)"/>';
     }
-    return '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="cmmoon" cx="40%" cy="35%"><stop offset="0" stop-color="#FFF8E7"/><stop offset="1" stop-color="#E9DDFF"/></radialGradient><radialGradient id="cmglow"><stop offset="0" stop-color="#C9B8FF" stop-opacity=".5"/><stop offset="1" stop-color="#C9B8FF" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="49" fill="url(#cmglow)"/><circle cx="50" cy="50" r="38" fill="#2b2166" stroke="rgba(201,184,255,.35)" stroke-width="1"/>' + lit + '</svg>';
+    return '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="cmmoon" cx="40%" cy="35%"><stop offset="0" stop-color="#F6E3A8"/><stop offset="1" stop-color="#E3BC55"/></radialGradient><radialGradient id="cmglow"><stop offset="0" stop-color="#E9C25A" stop-opacity=".35"/><stop offset="1" stop-color="#E9C25A" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="49" fill="url(#cmglow)"/><circle cx="50" cy="50" r="38" fill="#F3ECE0" stroke="#CFBFAA" stroke-width="1"/>' + lit + '</svg>';
   }
   // the day's stars: lit for what is done, hollow for what is still to come
   function constellation(done, ahead, fresh){
@@ -1347,7 +1348,7 @@
         } else { title = 'Your star'; actions = '<button type="button" class="cm-ghost" data-act="tstop">' + (timer.over ? 'Okay' : 'Stop') + '</button>'; }
       }
       var rtotal = timer.mins * 60, rleft = Math.max(0, Math.ceil((timer.end - Date.now()) / 1000)), roff = timer.over ? 0 : RING_C * (1 - rleft / rtotal);
-      var ring = '<div class="td-ring run' + (tk === 'break' ? ' brk' : '') + (timer.over ? ' over' : '') + '"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="cmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9B8FF"/><stop offset="1" stop-color="#FFB6D2"/></linearGradient></defs><circle class="td-ring-track" cx="60" cy="60" r="52"/><circle class="td-arc" cx="60" cy="60" r="52" transform="rotate(-90 60 60)" stroke="url(#cmg)" stroke-dasharray="' + RING_C.toFixed(1) + '" stroke-dashoffset="' + roff.toFixed(1) + '"/></svg><div class="td-ring-btn" style="pointer-events:none">' + (timer.over ? '<b aria-hidden="true">✓</b><small>time</small>' : '<b class="td-timer">' + mmss(rleft) + '</b>') + '</div></div>';
+      var ring = '<div class="td-ring run' + (tk === 'break' ? ' brk' : '') + (timer.over ? ' over' : '') + '"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="cmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9C25A"/><stop offset="1" stop-color="#BC8F31"/></linearGradient></defs><circle class="td-ring-track" cx="60" cy="60" r="52"/><circle class="td-arc" cx="60" cy="60" r="52" transform="rotate(-90 60 60)" stroke="url(#cmg)" stroke-dasharray="' + RING_C.toFixed(1) + '" stroke-dashoffset="' + roff.toFixed(1) + '"/></svg><div class="td-ring-btn" style="pointer-events:none">' + (timer.over ? '<b aria-hidden="true">✓</b><small>time</small>' : '<b class="td-timer">' + mmss(rleft) + '</b>') + '</div></div>';
       body = '<div class="cm-card cm-run"><div class="cm-label">' + (tk === 'break' ? 'Take a breath' : timer.over ? 'That’s your time' : 'You’re on it') + '</div><h2 class="cm-title">' + e(clip(title, 70)) + '</h2>' + (sub ? '<div class="cm-sub">' + e(clip(sub, 60)) + '</div>' : '') + ring + '<div class="cm-actions">' + actions + '</div>' +
         (tk !== 'break' && !timer.over ? PARK : '') + '</div>';
       calmHTML = moon + body + constellation(wins, ahead, false); return;
@@ -1857,6 +1858,6 @@
 })();
 </script>
 <script>(function(){var a=document.querySelector('.tab.active');if(a&&a.parentNode){a.parentNode.scrollLeft=Math.max(0,a.offsetLeft-16);}})();</script>
-<script src="nav.js?v=3"></script>
+<script src="nav.js?v=5"></script>
 </body>
 </html>

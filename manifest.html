@@ -3,59 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="lock.js?v=2"></script>
+<script src="lock.js?v=4"></script>
 <title>Badriyah's Tasks — Manifest</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=86">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="styles.css?v=89">
+<link rel="manifest" href="manifest.webmanifest?v=3">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tasks">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="theme-color" content="#17113a">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.85em%27 font-size=%2290%27 text-anchor=%27middle%27 x=%2750%27>%E2%9C%A7</text></svg>">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FBF8F2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.85em%27 font-size=%2790%27 text-anchor=%27middle%27 x=%2750%27 fill=%27%23C69A38%27>%E2%9C%A7</text></svg>">
 <style>
-.mf{flex:1;min-height:0;display:flex;flex-direction:column;background:#17113a;color:#F2EEFF;}
-.mf-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid rgba(201,184,255,.18);background:#1d1546;flex:none;}
+.mf{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);}
+.mf-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--paper);flex:none;}
 .mf-bar .sp{flex:1;}
-.mf-bar button{font:inherit;font-size:14px;font-weight:600;color:#F2EEFF;background:rgba(255,255,255,.07);border:1px solid rgba(201,184,255,.35);border-radius:20px;padding:7px 16px;cursor:pointer;}
-.mf-bar button:hover{border-color:#C9B8FF;background:rgba(201,184,255,.16);}
-.mf-bar .round{width:38px;padding:7px 0;font-size:18px;line-height:1;}
-.mf-banner{background:#2a2250;color:#C9B8FF;font-size:13px;padding:7px 14px;flex:none;}
+.mf-bar button{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1px solid var(--line-strong);border-radius:30px;min-height:40px;padding:6px 16px;cursor:pointer;}
+.mf-bar button:hover{background:var(--surface-hover);}
+.mf-bar .round{width:40px;padding:6px 0;font-size:21px;line-height:1;}
+.mf-banner{background:var(--note-bg);color:var(--warn);border-bottom:1px solid var(--note-line);font-size:15px;padding:7px 14px;flex:none;}
 .hidden{display:none !important;}
-.mf-view{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;cursor:grab;
-  background:
-    radial-gradient(1.4px 1.4px at 14% 9%,rgba(255,255,255,.8) 50%,transparent 52%),
-    radial-gradient(1px 1px at 82% 14%,rgba(255,255,255,.6) 50%,transparent 52%),
-    radial-gradient(1.2px 1.2px at 63% 38%,rgba(255,255,255,.5) 50%,transparent 52%),
-    radial-gradient(1px 1px at 9% 56%,rgba(255,255,255,.5) 50%,transparent 52%),
-    radial-gradient(1.4px 1.4px at 91% 66%,rgba(255,214,235,.6) 50%,transparent 52%),
-    radial-gradient(1px 1px at 37% 83%,rgba(255,255,255,.5) 50%,transparent 52%),
-    radial-gradient(120% 50% at 50% 0%,rgba(150,110,255,.25),transparent 70%),
-    linear-gradient(170deg,#17113a 0%,#241a58 55%,#33205f 100%);}
+.mf-view{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;cursor:grab;background:var(--paper);}
 .mf-view.panning{cursor:grabbing;}
 .mf-world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;--inv:1;}
-.mf-item{position:absolute;border-radius:14px;box-shadow:0 8px 26px rgba(0,0,0,.35);user-select:none;-webkit-user-select:none;touch-action:none;cursor:move;}
+.mf-item{position:absolute;border-radius:14px;box-shadow:0 8px 24px rgba(58,40,34,.16);user-select:none;-webkit-user-select:none;touch-action:none;cursor:move;}
 .mf-item img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block;pointer-events:none;-webkit-user-drag:none;}
-.mf-item:focus-visible{outline:2px solid #FFB6D2;outline-offset:3px;}
-.mf-item.sel{outline:2px solid #C9B8FF;box-shadow:0 0 0 5px rgba(201,184,255,.18),0 0 32px rgba(180,140,255,.5);}
-.mf-text{box-sizing:border-box;padding:14px 16px;background:linear-gradient(135deg,rgba(201,184,255,.24),rgba(255,182,210,.16));border:1px solid rgba(201,184,255,.4);font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;line-height:1.4;overflow:auto;outline:none;white-space:pre-wrap;overflow-wrap:anywhere;color:#F2EEFF;}
+.mf-item:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+.mf-item.sel{outline:2px solid var(--accent);box-shadow:0 0 0 5px var(--accent-tint),0 8px 24px rgba(58,40,34,.2);}
+.mf-text{box-sizing:border-box;padding:14px 16px;background:var(--note-bg);border:1px solid var(--note-line);font-family:var(--font);font-size:21px;line-height:1.4;overflow:auto;outline:none;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);}
 .mf-text[contenteditable="true"],.mf-text[contenteditable="plaintext-only"]{cursor:text;user-select:text;-webkit-user-select:text;}
-.mf-del,.mf-rz{display:none;position:absolute;align-items:center;justify-content:center;background:#C9B8FF;color:#17113a;border:0;padding:0;cursor:pointer;font:inherit;}
-.mf-del{top:-18px;right:-18px;width:38px;height:38px;border-radius:50%;font-size:22px;font-weight:700;line-height:1;transform:scale(var(--inv));transform-origin:center;}
+.mf-del,.mf-rz{display:none;position:absolute;align-items:center;justify-content:center;background:var(--ink);color:var(--surface);border:0;padding:0;cursor:pointer;font:inherit;}
+.mf-del{top:-18px;right:-18px;width:38px;height:38px;border-radius:50%;font-size:25px;line-height:1;transform:scale(var(--inv));transform-origin:center;}
 .mf-rz{right:-16px;bottom:-16px;width:34px;height:34px;border-radius:10px;cursor:nwse-resize;transform:scale(var(--inv));transform-origin:bottom right;}
-.mf-rz::after{content:'';width:10px;height:10px;border-right:2px solid #17113a;border-bottom:2px solid #17113a;}
+.mf-rz::after{content:'';width:10px;height:10px;border-right:2px solid var(--surface);border-bottom:2px solid var(--surface);}
 .mf-item.sel .mf-del,.mf-item.sel .mf-rz{display:flex;}
-.mf-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none;font-family:"IBM Plex Serif",serif;font-size:20px;color:rgba(242,238,255,.6);padding:0 30px;}
-.mf-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2b2166;color:#F2EEFF;border:1px solid rgba(201,184,255,.3);padding:10px 18px;border-radius:20px;font-size:14px;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.35);display:none;align-items:center;gap:12px;}
-.mf-toast button{font:inherit;font-weight:700;color:#C9B8FF;background:none;border:0;cursor:pointer;padding:4px 6px;}
+.mf-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none;font-size:21px;font-style:italic;color:var(--muted);padding:0 30px;}
+.mf-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:92vw;background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:10px 18px;border-radius:999px;font-size:16px;z-index:50;box-shadow:0 10px 30px rgba(58,40,34,.3);display:none;align-items:center;gap:12px;}
+.mf-toast button{font:inherit;color:#F6D58A;background:none;border:0;border-radius:999px;cursor:pointer;min-height:40px;min-width:44px;padding:0 10px;margin:-10px -8px -10px 0;text-decoration:underline;text-underline-offset:4px;}
+.mf-toast button:focus-visible{outline-color:#F6D58A;outline-offset:-3px;}
 </style>
 </head>
 <body>
 <div class="tabbar">
   <a class="tab" href="index.html">Today</a>
   <a class="tab" href="plan.html">Plan</a>
+  <a class="tab" href="lookingup.html">Looking Up</a>
   <a class="tab" href="tasks.html">Tasks</a>
   <a class="tab" href="calendar.html">Calendar</a>
   <a class="tab" href="archive.html">Archive</a>
@@ -469,6 +462,6 @@
 })();
 </script>
 <script>(function(){var a=document.querySelector('.tab.active');if(a&&a.parentNode){a.parentNode.scrollLeft=Math.max(0,a.offsetLeft-16);}})();</script>
-<script src="nav.js?v=2"></script>
+<script src="nav.js?v=5"></script>
 </body>
 </html>

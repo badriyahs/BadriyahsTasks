@@ -8,15 +8,18 @@
   document.documentElement.classList.add('locked');
   var st = document.createElement('style');
   st.textContent = 'html.locked body > *:not(#lock){display:none !important}' +
-    'html.locked,html.locked body{background:#17113a !important;}' +
-    '#lock{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(120% 50% at 50% 0%,rgba(150,110,255,.3),transparent 70%),linear-gradient(170deg,#17113a 0%,#241a58 55%,#33205f 100%);z-index:99999;font-family:"IBM Plex Sans",system-ui,sans-serif;color:#F2EEFF;}' +
+    'html.locked,html.locked body{background:#FBF8F2 !important;}' +
+    '#lock{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:#FBF8F2;z-index:99999;font-family:"EB Garamond",Garamond,Georgia,serif;color:#3A2822;}' +
     '#lock form{width:100%;max-width:340px;text-align:center;}' +
-    '#lock h1{font-family:"IBM Plex Serif",Georgia,serif;font-weight:500;font-size:26px;margin:0 0 22px;}' +
-    '#lock input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;color:#F2EEFF;background:rgba(255,255,255,.08);border:1px solid rgba(201,184,255,.4);border-radius:26px;padding:13px 20px;text-align:center;outline:none;}' +
-    '#lock input:focus{border-color:#C9B8FF;box-shadow:0 0 0 3px rgba(201,184,255,.2);}' +
-    '#lock button{margin-top:14px;font:inherit;font-size:16px;font-weight:600;color:#17113a;background:linear-gradient(135deg,#C9B8FF,#FFB6D2);border:0;border-radius:26px;padding:12px 34px;cursor:pointer;}' +
-    '#lock button:disabled{opacity:.6;cursor:default;}' +
-    '#lock p{min-height:20px;margin:12px 0 0;font-size:14px;color:#FFB6D2;}';
+    '#lock h1{font-family:inherit;font-weight:400;font-size:30px;line-height:1.25;margin:0 0 22px;}' +
+    '#lock input{width:100%;box-sizing:border-box;font:inherit;font-size:18px;color:#3A2822;background:#FEFCF8;border:1px solid #CFBFAA;border-radius:30px;padding:12px 20px;text-align:center;outline:none;}' +
+    '#lock input::placeholder{color:#75604F;opacity:1;}' +
+    '#lock input:focus{border-color:#9C1F43;box-shadow:0 0 0 3px rgba(156,31,67,.09);}' +
+    '#lock button{margin-top:14px;font:inherit;font-size:19px;font-weight:500;min-height:46px;color:#2B1A16;background:linear-gradient(135deg,#E9C25A 0%,#C69A38 45%,#E3BC55 72%,#BC8F31 100%);border:0;border-radius:40px;padding:9px 44px;cursor:pointer;}' +
+    '#lock button:hover:not(:disabled){filter:brightness(1.07);}' +
+    '#lock button:focus-visible{outline:2px solid #9C1F43;outline-offset:3px;}' +
+    '#lock button:disabled{color:#75604F;background:#F3ECE0;cursor:default;}' +
+    '#lock p{min-height:22px;margin:12px 0 0;font-size:16px;color:#A6431F;}';
   document.head.appendChild(st);
   function hex(buf){ return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0' + b.toString(16)).slice(-2); }).join(''); }
   function unhex(h){ var a = new Uint8Array(h.length / 2); for(var i = 0; i < a.length; i++) a[i] = parseInt(h.substr(i * 2, 2), 16); return a; }
