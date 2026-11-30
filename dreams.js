@@ -17,7 +17,7 @@
       {id: 'social', name: 'Social life', sub: '', steps: []},
       {id: 'fitness', name: 'Fitness', sub: '', steps: []},
       {id: 'work', name: 'Work and income', sub: '', steps: []},
-      {id: 'atelier', name: 'RUMMA Atelier', sub: '', steps: steps(['Make my little objects'])}
+      {id: 'atelier', name: 'Atelier', sub: '', steps: steps(['Make my little objects'])}
     ],
     episodes: [],
     log: []
@@ -33,7 +33,7 @@
     {id: 'social', label: ['Social', 'life'], col: '#A82F58', soft: '#CC5379'},
     {id: 'fitness', label: ['Fitness'], col: '#E4574E', soft: '#FF8277'},
     {id: 'work', label: ['Work and', 'income'], col: '#66752A', soft: '#AAB566'},
-    {id: 'atelier', label: ['RUMMA', 'Atelier'], col: '#3F7967', soft: '#99BDAE'}
+    {id: 'atelier', label: ['Atelier'], col: '#3F7967', soft: '#99BDAE'}
   ];
   var SUNCOL = '#E8871C';
   var KINDS = [{k: 'book', name: 'I read a book', word: 'Book'}, {k: 'article', name: 'I read an article', word: 'Article'}, {k: 'wrote', name: 'I wrote', word: 'Wrote'}, {k: 'course', name: 'Course time', word: 'Course'}];

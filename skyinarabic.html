@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script src="lock.js?v=4"></script>
+<title>Badriyah's Tasks — The Sky in Arabic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Fraunces:opsz,wght@9..144,400..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="manifest" href="manifest.webmanifest?v=3">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sky in Arabic">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FBF8F2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.85em%27 font-size=%2790%27 text-anchor=%27middle%27 x=%2750%27 fill=%27%23C69A38%27>%E2%9C%A7</text></svg>">
+<style>
+/* The Sky in Arabic: a sister to Looking Up, always at night. Hero: the title beside a ring of the
+   Gulf star year (Al-Ujairi Center's 14 seasons, Kuwait start dates) with today on it; then the units. */
+:root {
+  --sky-top: #030820;
+  --sky-mid: #0a1a4e;
+  --sky-low: #16307a;
+  --field: #07123a;
+  --ink: #f1eff9;
+  --ink-soft: rgba(241, 239, 249, 0.84);
+  --ink-faint: rgba(241, 239, 249, 0.46);
+  --line: rgba(241, 239, 249, 0.22);
+  --gold: #f2d270;
+  --display: "Bodoni Moda", "Didot", "Bodoni 72", "Times New Roman", serif;
+  --text: "Fraunces", Georgia, "Times New Roman", serif;
+  --arabic: "Amiri", "Geeza Pro", serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--field);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 17px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.grain {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  opacity: 0.26; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.hero .grain { position: absolute; z-index: 1; }
+main, footer { position: relative; z-index: 1; }
+
+.label {
+  font-family: var(--text); font-size: 12.5px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft);
+}
+.wrap {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.inner { max-width: 1080px; margin: 0 auto; }
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 60%, var(--sky-low) 100%);
+}
+#stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero-inner { position: relative; z-index: 3; padding-block: 22px 40px; }
+.topbar { display: flex; justify-content: flex-end; }
+.topbar a { text-decoration: none; padding: 4px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+.topbar a:hover { border-color: var(--gold); color: var(--gold); }
+
+.stage {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center; gap: 32px; padding-block: 24px 40px;
+}
+.title { color: var(--gold); }
+.title .pre { display: block; font-family: var(--display); font-size: clamp(26px, 3.4vw, 40px); letter-spacing: 0.02em; }
+.title h1 {
+  margin: 0; font-family: var(--display); font-style: italic; font-weight: 400;
+  font-size: clamp(64px, 10.5vw, 140px); line-height: 0.95; letter-spacing: -0.015em;
+}
+
+/* season ring */
+.ring { position: relative; width: 100%; max-width: 540px; justify-self: end; }
+.ring svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ring .seg { fill: none; stroke: var(--ink); stroke-opacity: 0.22; stroke-width: 14; }
+.ring .seg.now { stroke: var(--gold); stroke-opacity: 1; }
+.ring .seg.past { stroke-opacity: 0.4; }
+.ring .name { font-family: var(--arabic); font-size: 21px; fill: var(--ink-soft); }
+.ring .name.now { fill: var(--gold); font-weight: 700; }
+.ring .today { fill: var(--ink); stroke: var(--field); stroke-width: 3; }
+.ring .c-ar { font-family: var(--arabic); font-size: 58px; font-weight: 700; fill: var(--gold); }
+.ring .c-en { font-family: var(--text); font-size: 20px; fill: var(--ink); }
+.ring .c-sub { font-family: var(--text); font-size: 15px; fill: var(--ink-soft); letter-spacing: 0.04em; }
+
+.status { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.status > div { padding: 16px 20px 4px 0; min-width: 0; }
+.status > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.status .v { font-weight: 500; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; margin-top: 8px; }
+.status .v em { color: var(--gold); font-style: normal; }
+.status .d { font-size: 16px; margin-top: 6px; color: var(--ink-soft); }
+.status .ar { font-family: var(--arabic); }
+
+/* ---------- units ---------- */
+section.band { padding-block: 64px 16px; }
+h2 {
+  margin: 0 0 28px; font-family: var(--display); font-weight: 400; font-style: italic;
+  font-size: clamp(40px, 5.5vw, 68px); line-height: 1; color: var(--gold);
+}
+.parts { columns: 2; column-gap: 56px; }
+.part { break-inside: avoid; margin-bottom: 28px; }
+.part .label { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.unit {
+  display: grid; grid-template-columns: 52px minmax(0, 1fr) 34px; gap: 14px; align-items: center;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+}
+.unit .n { font-weight: 600; font-size: 24px; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
+.unit h3 { margin: 0; font-weight: 500; font-size: 19px; line-height: 1.25; }
+.unit .now { margin-top: 3px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+.unit.is-done h3 { color: var(--ink-faint); }
+
+.star-check { appearance: none; -webkit-appearance: none; margin: 0; width: 30px; height: 30px;
+  border-radius: 50%; border: 1.5px solid var(--ink-faint); background: transparent; cursor: pointer;
+  transition: background .3s, border-color .3s, box-shadow .3s; justify-self: end; }
+.star-check:hover { border-color: var(--gold); }
+.star-check:checked { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 6px rgba(242, 210, 112, 0.18); }
+
+footer { padding-block: 40px 56px; }
+
+@media (max-width: 820px) {
+  .stage { grid-template-columns: 1fr; }
+  .ring { justify-self: center; }
+  .parts { columns: 1; }
+}
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  .status { grid-template-columns: 1fr; }
+  .status > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .status > div { padding: 12px 0 8px; }
+  .ring .name { display: none; }
+}
+</style>
+<style>
+/* Site tab bar and phone menu only, as on Looking Up. */
+.tabbar,.navbar-m{
+  color-scheme:light;font-family:"EB Garamond",Garamond,Georgia,serif;line-height:normal;
+  font-synthesis:style;font-variant-numeric:normal;
+}
+html{scroll-padding-top:62px;}
+.tabbar{
+  position:sticky;top:0;z-index:5;display:flex;align-items:flex-start;gap:2px;padding:0 16px;
+  background:#FBF8F2;border-bottom:1px solid #E2D6C6;overflow-x:auto;
+}
+.tabbar::-webkit-scrollbar{width:10px;height:10px;}
+.tabbar::-webkit-scrollbar-thumb{background:#CFBFAA;border-radius:6px;}
+.tabbar::-webkit-scrollbar-track{background:transparent;}
+.tab{
+  display:inline-block;flex:none;padding:7px 14px 8px;font-size:15.5px;font-weight:400;text-decoration:none;
+  color:#75604F;background:transparent;border:1px solid #E2D6C6;border-top:none;border-radius:0 0 7px 7px;
+  transform:translateY(-1px);
+}
+.tab:hover{color:#3A2822;background:#F3ECE0;}
+.tab.active{background:#3A2822;color:#FBF8F2;border-color:#3A2822;transform:translateY(0);}
+.tab:focus-visible,.nav-burger:focus-visible{outline:2px solid #9C1F43;outline-offset:2px;}
+.navbar-m,.nav-scrim,.mini-moon{display:none;}
+@media (max-width:700px){
+  .navbar-m{display:flex;align-items:center;gap:14px;padding:calc(6px + env(safe-area-inset-top)) 14px 6px;background:#FBF8F2;border-bottom:1px solid #E2D6C6;position:sticky;top:0;z-index:60;}
+  .nav-burger{width:46px;height:46px;border-radius:12px;border:1px solid #CFBFAA;background:transparent;color:#3A2822;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;cursor:pointer;}
+  .nav-burger i{display:block;width:20px;height:2px;background:#3A2822;border-radius:2px;transition:transform .2s ease,opacity .2s ease;}
+  .nav-burger.on i:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .nav-burger.on i:nth-child(2){opacity:0;}
+  .nav-burger.on i:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  .nav-title{font-size:20px;font-weight:400;color:#3A2822;}
+  .tabbar{display:none;}
+  .tabbar.open{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:4px 0 10px;position:fixed;left:0;right:0;top:var(--navh,58px);z-index:55;overflow-y:auto;max-height:calc(100vh - var(--navh,58px));max-height:calc(100dvh - var(--navh,58px));background:#FBF8F2;box-shadow:0 14px 30px rgba(58,40,34,.18);border-bottom:1px solid #E2D6C6;}
+  .tabbar.open .tab{display:block;border:0;border-top:1px solid #E2D6C6;border-radius:0;transform:none;font-size:17px;font-weight:500;padding:15px 22px;background:transparent;color:#3A2822;}
+  .tabbar.open .tab:hover{background:#F3ECE0;}
+  .tabbar.open .tab:first-child{border-top:0;}
+  .tabbar.open .tab.active{background:rgba(156,31,67,.09);color:#9C1F43;}
+  .tabbar.open .tab:focus-visible{outline:2px solid #9C1F43;outline-offset:-3px;}
+  .nav-scrim.on{display:block;position:fixed;inset:0;z-index:50;background:rgba(58,40,34,.35);}
+}
+@media (prefers-reduced-motion: reduce){.nav-burger i{transition:none;}}
+</style>
+</head>
+<body>
+<div class="tabbar">
+  <a class="tab" href="index.html">Today</a>
+  <a class="tab" href="plan.html">Plan</a>
+  <a class="tab" href="lookingup.html">Looking Up</a>
+  <a class="tab active" href="skyinarabic.html">Sky in Arabic</a>
+  <a class="tab" href="tasks.html">Tasks</a>
+  <a class="tab" href="calendar.html">Calendar</a>
+  <a class="tab" href="archive.html">Archive</a>
+  <a class="tab" href="activity.html">Activity</a>
+  <a class="tab" href="library.html">Library</a>
+  <a class="tab" href="notes.html">Notes</a>
+  <a class="tab" href="events.html">Events</a>
+  <a class="tab" href="calls.html">Calls</a>
+  <a class="tab" href="jobs.html">Jobs</a>
+  <a class="tab" href="health.html">Health</a>
+  <a class="tab" href="manifest.html">Manifest</a>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="hero">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="inner hero-inner">
+      <div class="topbar">
+        <a class="label" href="https://claude.ai/artifact/PX3U7vYucEMJFe63smP1hU" target="_blank" rel="noopener">Open the course ↗</a>
+      </div>
+
+      <div class="stage">
+        <div class="title">
+          <span class="pre">The Sky</span>
+          <h1>in Arabic</h1>
+        </div>
+        <div class="ring" id="ring"></div>
+      </div>
+
+      <div class="status" aria-live="polite">
+        <div>
+          <div class="label">Units done</div>
+          <div class="v"><em id="unitsDone">0</em> of 14</div>
+        </div>
+        <div>
+          <div class="label">Now</div>
+          <div class="v" id="nowUnit">—</div>
+          <div class="d" id="nowTitle"></div>
+        </div>
+        <div>
+          <div class="label">Next season</div>
+          <div class="v" id="nextSeason">—</div>
+          <div class="d" id="nextWhen"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band wrap" aria-labelledby="unitsTitle">
+    <div class="inner">
+      <h2 id="unitsTitle">Units</h2>
+      <div class="parts" id="units"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap"><div class="inner"></div></footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var PARTS = [
+    { title: "I · The Desert Sky", units: [[1, "Learning the Sky by Name"], [2, "Stories Between the Stars"], [3, "The Rain Stars and the Moon's Houses"], [4, "The Poets' Night"]] },
+    { title: "II · The Measured Sky", units: [[5, "Baghdad Inherits the Sky"], [6, "Al-Sufi's Two Skies"], [7, "The Sky You Can Hold"], [8, "Observatories and Doubts"]] },
+    { title: "III · Time and Direction", units: [[9, "Hours from Shadow and Twilight"], [10, "The Crescent and the Month"]] },
+    { title: "IV · The Gulf Sky", units: [[11, "Stars at Sea"], [12, "The Gulf's Star Calendar"]] },
+    { title: "V · Whose Sky Now?", units: [[13, "Names That Traveled"], [14, "Keeping the Dark"]] },
+    { title: "Capstone", units: [["C", "A Night in Arabic"]] }
+  ];
+
+  // The Gulf star year: Al-Ujairi Center season page, Kuwait start dates (as in the course's Unit 12 timeline).
+  var SEASONS = [
+    ["Suhail", "سهيل", "08-24"], ["al-Wasm", "الوسم", "10-16"], ["al-Murabba'aniya", "المربعانية", "12-07"],
+    ["al-Shabat", "الشبط", "01-15"], ["al-'Aqarib", "العقارب", "02-10"], ["al-Hamimin", "الحميمين", "03-08"],
+    ["al-Dhira'an", "الذرعان", "04-03"], ["al-Kanna", "الكنة", "04-29"], ["al-Thurayya", "الثريا", "06-07"],
+    ["al-Tuwaibi'", "التويبع", "06-20"], ["al-Jawza' al-Ula", "الجوزاء الأولى", "07-03"],
+    ["al-Jawza' al-Thaniya", "الجوزاء الثانية", "07-16"], ["al-Mirzam", "المرزم", "07-29"], ["al-Kulaibayn", "الكليبين", "08-11"]
+  ];
+
+  var KEY = "sky-in-arabic-v1";
+  var state = { units: {} };
+  try { var raw = localStorage.getItem(KEY); if (raw) { var p = JSON.parse(raw); state.units = p.units || {}; } } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+
+  var MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  function md(s, y) { var a = s.split("-"); return new Date(y, +a[0] - 1, +a[1]); }
+  function fmt(d) { return MO[d.getMonth()] + " " + d.getDate(); }
+  function days(a, b) { return Math.round((b - a) / 86400000); }
+
+  // this star year runs from the last Suhail (Aug 24) to the next
+  var y0 = today >= md("08-24", today.getFullYear()) ? today.getFullYear() : today.getFullYear() - 1;
+  var start = SEASONS.map(function (s) { var d = md(s[2], y0); if (d < md("08-24", y0)) d = md(s[2], y0 + 1); return d; });
+  var yEnd = md("08-24", y0 + 1);
+  var cur = 0;
+  for (var i = 0; i < start.length; i++) if (today >= start[i]) cur = i;
+  var nextIdx = (cur + 1) % SEASONS.length, nextStart = nextIdx === 0 ? yEnd : start[nextIdx];
+
+  // ring
+  (function () {
+    var C = 300, R = 214, RL = 262, total = days(start[0], yEnd);
+    function ang(d) { return -Math.PI / 2 + 2 * Math.PI * days(start[0], d) / total; }
+    function at(a, r) { return [C + r * Math.cos(a), C + r * Math.sin(a)]; }
+    var s = '<svg viewBox="-40 -10 680 620" role="img" aria-label="The Gulf star year, 14 seasons from Suhail; now ' + esc(SEASONS[cur][0]) + '">';
+    SEASONS.forEach(function (se, i) {
+      var a0 = ang(start[i]) + 0.012, a1 = ang(i === SEASONS.length - 1 ? yEnd : start[i + 1]) - 0.012;
+      var p0 = at(a0, R), p1 = at(a1, R), large = a1 - a0 > Math.PI ? 1 : 0;
+      var cls = "seg" + (i === cur ? " now" : i < cur ? " past" : "");
+      s += '<path class="' + cls + '" d="M ' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + ' A ' + R + ' ' + R + ' 0 ' + large + ' 1 ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + '"><title>' + esc(se[0]) + ', from ' + fmt(start[i]) + '</title></path>';
+      // the six short summer seasons sit close together: their names alternate between two rings,
+      // and the two Jawza' names break over two lines
+      var am = (a0 + a1) / 2, pl = at(am, i >= 8 && i % 2 === 0 ? RL + 44 : RL), c = Math.cos(am);
+      var anchor = c > 0.3 ? "start" : c < -0.3 ? "end" : "middle";
+      var words = se[1].split(" "), lines = words.length > 1 ? words : [se[1]];
+      var y = pl[1] + 7 - (lines.length - 1) * 11;
+      s += '<text class="name' + (i === cur ? " now" : "") + '" text-anchor="' + anchor + '">' + lines.map(function (w, k) {
+        return '<tspan x="' + pl[0].toFixed(1) + '" y="' + (y + k * 22).toFixed(1) + '">' + w + '</tspan>';
+      }).join("") + '</text>';
+    });
+    var t = at(ang(today), R);
+    s += '<circle class="today" cx="' + t[0].toFixed(1) + '" cy="' + t[1].toFixed(1) + '" r="10"><title>Today</title></circle>';
+    s += '<text class="c-ar" x="' + C + '" y="' + (C - 2) + '" text-anchor="middle">' + SEASONS[cur][1] + '</text>';
+    s += '<text class="c-en" x="' + C + '" y="' + (C + 44) + '" text-anchor="middle">' + esc(SEASONS[cur][0]) + '</text>';
+    s += '<text class="c-sub" x="' + C + '" y="' + (C + 72) + '" text-anchor="middle">' + fmt(start[cur]) + ' – ' + fmt(new Date(nextStart - 86400000)) + '</text>';
+    document.getElementById("ring").innerHTML = s + '</svg>';
+
+    var dn = days(today, nextStart);
+    document.getElementById("nextSeason").innerHTML = '<span class="ar">' + SEASONS[nextIdx][1] + '</span> · ' + esc(SEASONS[nextIdx][0]);
+    document.getElementById("nextWhen").textContent = fmt(nextStart) + (dn === 1 ? ", tomorrow" : ", in " + dn + " days");
+  })();
+
+  // units
+  var unitsEl = document.getElementById("units"), rows = [];
+  PARTS.forEach(function (part) {
+    var wrap = document.createElement("div");
+    wrap.className = "part";
+    wrap.innerHTML = '<div class="label">' + esc(part.title) + '</div>';
+    part.units.forEach(function (u) {
+      var row = document.createElement("div");
+      row.className = "unit";
+      row.innerHTML =
+        '<div class="n" aria-hidden="true">' + u[0] + '</div>' +
+        '<div><h3>' + esc(u[1]) + '</h3><div class="now" hidden>Now</div></div>' +
+        '<input type="checkbox" class="star-check" aria-label="' + (u[0] === "C" ? "Capstone" : "Unit " + u[0]) + ' done">';
+      var box = row.querySelector("input");
+      box.checked = !!state.units[u[0]];
+      box.addEventListener("change", function () {
+        if (box.checked) state.units[u[0]] = true; else delete state.units[u[0]];
+        save(); update();
+      });
+      rows.push({ u: u, row: row, box: box });
+      wrap.appendChild(row);
+    });
+    unitsEl.appendChild(wrap);
+  });
+
+  function update() {
+    var n = 0, first = null;
+    rows.forEach(function (r) {
+      var done = r.box.checked;
+      r.row.classList.toggle("is-done", done);
+      if (done && r.u[0] !== "C") n++;
+      if (!done && !first) first = r;
+    });
+    rows.forEach(function (r) { r.row.querySelector(".now").hidden = r !== first; });
+    document.getElementById("unitsDone").textContent = n;
+    document.getElementById("nowUnit").textContent = first ? (first.u[0] === "C" ? "Capstone" : "Unit " + first.u[0]) : "All done";
+    document.getElementById("nowTitle").textContent = first ? first.u[1] : "";
+  }
+  update();
+
+  // stars
+  var canvas = document.getElementById("stars");
+  function drawStars() {
+    var r = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.round(r.width * dpr));
+    canvas.height = Math.max(1, Math.round(r.height * dpr));
+    var c = canvas.getContext("2d"); c.scale(dpr, dpr);
+    var seed = 11;
+    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    var count = Math.round(r.width * r.height / 2200);
+    for (var i = 0; i < count; i++) {
+      var x = rnd() * r.width, y = Math.pow(rnd(), 1.4) * r.height;
+      var rad = rnd() > 0.965 ? 1.4 + rnd() * 0.8 : 0.4 + rnd() * 0.7;
+      c.globalAlpha = 0.3 + rnd() * 0.7;
+      c.fillStyle = rnd() > 0.85 ? "#ffe9b0" : "#ffffff";
+      c.beginPath(); c.arc(x, y, rad, 0, Math.PI * 2); c.fill();
+    }
+  }
+  drawStars();
+  var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(drawStars, 150); });
+})();
+</script>
+<script>(function(){var a=document.querySelector('.tab.active');if(a&&a.parentNode){a.parentNode.scrollLeft=Math.max(0,a.offsetLeft-16);}})();</script>
+<script src="nav.js?v=5"></script>
+</body>
+</html>
