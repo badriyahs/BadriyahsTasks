@@ -136,7 +136,12 @@ h2 {
 .star-check:checked { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 6px rgba(242, 210, 112, 0.18); }
 
 /* bookmarks */
+.mark-groups { columns: 2; column-gap: 56px; }
+.mark-group { break-inside: avoid; margin-bottom: 28px; }
+.mark-group .label { padding-bottom: 10px; }
 .marks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.marks .ar { font-family: var(--arabic); font-size: 21px; }
+@media (max-width: 820px) { .mark-groups { columns: 1; } }
 .marks li { border-bottom: 1px solid var(--line); }
 .marks a {
   display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
@@ -272,11 +277,46 @@ html{scroll-padding-top:62px;}
   <section class="band wrap" aria-labelledby="marksTitle">
     <div class="inner">
       <h2 id="marksTitle">Bookmarks</h2>
-      <ul class="marks">
-        <li><a href="https://muslimheritage.com/ilm-knowledge/" target="_blank" rel="noopener">Ilm (Knowledge) <span class="src">Muslim Heritage ↗</span></a></li>
-        <li><a href="https://muslimheritage.com/unpublished-arabic-geography/" target="_blank" rel="noopener">Unpublished Arabic Geography <span class="src">Muslim Heritage ↗</span></a></li>
-        <li><a href="https://archive.org/details/astronomiescultu0000mccl/page/238/mode/2up" target="_blank" rel="noopener">McCluskey, Astronomies and Cultures in Early Medieval Europe, p. 238 <span class="src">Internet Archive ↗</span></a></li>
-      </ul>
+      <div class="mark-groups">
+        <div class="mark-group">
+          <div class="label">Ibn Majid</div>
+          <ul class="marks">
+            <li><a href="https://archaeopresspublishing.com/ojs/index.php/PSAS/article/view/1076" target="_blank" rel="noopener">Staples, Navigating the Gulf: Aḥmad b. Mājid’s poem on Gulf navigation (2022) <span class="src">PSAS ↗</span></a></li>
+            <li><a href="https://archaeopresspublishing.com/ojs/index.php/PSAS/issue/view/57" target="_blank" rel="noopener">Proceedings of the Seminar for Arabian Studies, vol. 51 (2022) <span class="src">PSAS ↗</span></a></li>
+            <li><a href="https://archive.org/details/20201229_20201229_0732/mode/2up" target="_blank" rel="noopener"><span class="ar" dir="rtl">كتاب بن ماجد</span> <span class="src">Internet Archive ↗</span></a></li>
+            <li><a href="https://archive.org/details/AhmedMajid/mode/2up" target="_blank" rel="noopener"><span class="ar" dir="rtl">الملاح العربي أحمد بن ماجد</span> <span class="src">Internet Archive ↗</span></a></li>
+            <li><a href="https://pieterderideaux.jimdofree.com/8-contents-1451-1500/ibn-majid-other-poems-1470/" target="_blank" rel="noopener">Ibn Majid, Other Poems, 1470 <span class="src">Pieter de Rideaux ↗</span></a></li>
+          </ul>
+        </div>
+        <div class="mark-group">
+          <div class="label">Books to borrow</div>
+          <ul class="marks">
+            <li><a href="https://archive.org/details/planetsstarsorbs0000gran/page/n851/mode/2up" target="_blank" rel="noopener">Grant, Planets, Stars, and Orbs (1996) <span class="src">Internet Archive ↗</span></a></li>
+            <li><a href="https://archive.org/details/islamicastronomy0000sams" target="_blank" rel="noopener">Samsó, Islamic Astronomy and Medieval Spain (1994) <span class="src">Internet Archive ↗</span></a></li>
+            <li><a href="https://archive.org/details/astronomiescultu0000mccl/page/238/mode/2up" target="_blank" rel="noopener">McCluskey, Astronomies and Cultures in Early Medieval Europe, p. 238 <span class="src">Internet Archive ↗</span></a></li>
+            <li><a href="https://archive.org/details/historyofhourclo0000dohr_v5b2" target="_blank" rel="noopener">Dohrn-van Rossum, History of the Hour (1996) <span class="src">Internet Archive ↗</span></a></li>
+            <li><a href="https://archive.org/details/starstruckonetho0000bras" target="_blank" rel="noopener">Brashear, Star Struck (2001) <span class="src">Internet Archive ↗</span></a></li>
+            <li><a href="https://archive.org/details/whispervisionvoy0000fern" target="_blank" rel="noopener">Fernie, The Whisper and the Vision (1976) <span class="src">Internet Archive ↗</span></a></li>
+            <li><a href="https://archive.org/details/timelinestoryofc0000geor/mode/2up" target="_blank" rel="noopener">George, Timeline Story of Clock and Calendar (2007) <span class="src">Internet Archive ↗</span></a></li>
+          </ul>
+        </div>
+        <div class="mark-group">
+          <div class="label">Varisco’s Yemeni almanac</div>
+          <ul class="marks">
+            <li><a href="https://www.abebooks.com/servlet/SearchResults?isbn=9780295973784" target="_blank" rel="noopener">Varisco, Medieval Agriculture and Islamic Science (1994) <span class="src">AbeBooks ↗</span></a></li>
+            <li><a href="https://doi.org/10.1017/s0041977x00028767" target="_blank" rel="noopener">García’s review of it, BSOAS (1996) <span class="src">Cambridge ↗</span></a></li>
+          </ul>
+        </div>
+        <div class="mark-group">
+          <div class="label">Pages</div>
+          <ul class="marks">
+            <li><a href="https://muslimheritage.com/ilm-knowledge/" target="_blank" rel="noopener">Ilm (Knowledge) <span class="src">Muslim Heritage ↗</span></a></li>
+            <li><a href="https://muslimheritage.com/unpublished-arabic-geography/" target="_blank" rel="noopener">Unpublished Arabic Geography <span class="src">Muslim Heritage ↗</span></a></li>
+            <li><a href="https://www.kazima.org/en/pages/topics/ghunaim-annahar-56206.php" target="_blank" rel="noopener">Al-Ghunaim, Footnotes (20) <span class="src">Kazima ↗</span></a></li>
+            <li><a href="https://www.crsk.edu.kw/en/books-category/librarycenter/librarycenterbooks1/page/2/" target="_blank" rel="noopener">Library Center books, page 2 <span class="src">CRSK ↗</span></a></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 </main>
